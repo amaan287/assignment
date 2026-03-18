@@ -1,7 +1,6 @@
 # Simplified Trading Bot (Binance Futures Testnet)
 
 This project is a Python CLI application that places `MARKET` and `LIMIT` orders on Binance USDT-M Futures Testnet.
-
 Base URL used by default:
 
 - `https://testnet.binancefuture.com`
@@ -43,7 +42,15 @@ Base URL used by default:
 
 ## Setup
 
-1. Create and activate a Python 3 virtual environment (optional but recommended).
+1. Clone the repo then cd into it and activate a Python 3 virtual environment
+
+```bash
+git clone https://github.com/amaan287/assignment.git
+cd assignment
+python -m venv venv
+source venv/bin/activate
+```
+
 2. Install dependencies:
 
 ```bash
@@ -67,19 +74,19 @@ Supported key aliases:
 
 ## How To Run
 
-### MARKET order example
+4. Place a MARKET order:
 
 ```bash
 python cli.py --symbol BTCUSDT --side BUY --type MARKET --quantity 0.001
 ```
 
-### LIMIT order example
+5. Place a LIMIT order:
 
 ```bash
 python cli.py --symbol BTCUSDT --side SELL --type LIMIT --quantity 0.001 --price 90000
 ```
 
-### Interactive guided mode
+6. Run in interactive guided mode:
 
 ```bash
 python cli.py --interactive
@@ -93,18 +100,16 @@ python cli.py --symbol BTCUSDT --interactive
 
 ## Run Web UI
 
-Start the lightweight UI server:
+7. Start the lightweight UI server:
 
 ```bash
 python ui.py
 ```
 
-Open in browser:
+8. Open in browser:
 
 - `http://127.0.0.1:5000`
-
-UI behavior:
-
+  UI behavior:
 - Submit MARKET/LIMIT orders from a dark-themed single page
 - Shows request summary, response details, success/failure, and hints for known errors (like minimum notional)
 
