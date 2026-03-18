@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trading Bot UI</title>
+    <style>
+      :root {
+        --bg: #0b0f14;
+        --panel: #131a22;
+        --panel-2: #1a2330;
+        --text: #e7edf5;
+        --muted: #9fb0c3;
+        --accent: #4dd4ac;
+        --accent-2: #2aa8ff;
+        --danger: #ff7272;
+        --border: #253243;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Segoe UI", "Noto Sans", sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(
+            1000px 500px at 20% -10%,
+            #20334d 0%,
+            transparent 50%
+          ),
+          radial-gradient(900px 450px at 90% -20%, #132f2f 0%, transparent 40%),
+          var(--bg);
+      }
+
+      .wrap {
+        width: min(980px, 94vw);
+        margin: 32px auto;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .card {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.02),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 20px;
+        backdrop-filter: blur(8px);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 1.5rem;
+      }
+
+      p.subtitle {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      form {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+
+      .field.full {
+        grid-column: 1 / -1;
+      }
+
+      label {
+        color: var(--muted);
+        font-size: 0.9rem;
+      }
+
+      input,
+      select {
+        border: 1px solid var(--border);
+        background: var(--panel);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 10px 12px;
+        font-size: 0.95rem;
+        outline: none;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: var(--accent-2);
+        box-shadow: 0 0 0 3px rgba(42, 168, 255, 0.25);
+      }
+
+      button {
+        border: 0;
+        border-radius: 12px;
+        padding: 12px 14px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: #052015;
+        background: linear-gradient(135deg, var(--accent), #7bf0c9);
+        cursor: pointer;
+        transition:
+          transform 0.15s ease,
+          box-shadow 0.15s ease;
+      }
+
+      button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 8px 24px rgba(77, 212, 172, 0.25);
+      }
+
+      .stack {
+        display: grid;
+        gap: 12px;
+      }
+
+      .alert {
+        padding: 11px 12px;
+        border-radius: 10px;
+        border: 1px solid;
+      }
+
+      .alert.error {
+        border-color: rgba(255, 114, 114, 0.35);
+        background: rgba(255, 114, 114, 0.12);
+        color: #ffd0d0;
+      }
+
+      .alert.success {
+        border-color: rgba(77, 212, 172, 0.35);
+        background: rgba(77, 212, 172, 0.12);
+        color: #c8fce9;
+      }
+
+      .alert.hint {
+        border-color: rgba(42, 168, 255, 0.35);
+        background: rgba(42, 168, 255, 0.12);
+        color: #cae9ff;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .mini {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px;
+      }
+
+      .mini h3 {
+        margin: 0 0 8px;
+        font-size: 0.95rem;
+        color: #d9e8f8;
+      }
+
+      .kv {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 6px 10px;
+        font-size: 0.9rem;
+      }
+
+      .k {
+        color: var(--muted);
+      }
+
+      .foot {
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 0.85rem;
+      }
+
+      @media (max-width: 760px) {
+        form,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <section class="card">
+        <h1>Binance Futures Testnet</h1>
+        <p class="subtitle">lightweight UI for MARKET and LIMIT orders.</p>
+
+        <form method="post" action="/">
+          <div class="field">
+            <label for="symbol">Symbol</label>
+            <input
+              id="symbol"
+              name="symbol"
+              value="{{ form.symbol }}"
+              placeholder="BTCUSDT"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="side">Side</label>
+            <select id="side" name="side">
+              <option
+                value="BUY"
+                {%
+                if
+                form.side=""
+                ="BUY"
+                %}selected{%
+                endif
+                %}
+              >
+                BUY
+              </option>
+              <option
+                value="SELL"
+                {%
+                if
+                form.side=""
+                ="SELL"
+                %}selected{%
+                endif
+                %}
+              >
+                SELL
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="order_type">Order Type</label>
+            <select id="order_type" name="order_type">
+              <option
+                value="MARKET"
+                {%
+                if
+                form.order_type=""
+                ="MARKET"
+                %}selected{%
+                endif
+                %}
+              >
+                MARKET
+              </option>
+              <option
+                value="LIMIT"
+                {%
+                if
+                form.order_type=""
+                ="LIMIT"
+                %}selected{%
+                endif
+                %}
+              >
+                LIMIT
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="quantity">Quantity</label>
+            <input
+              id="quantity"
+              name="quantity"
+              value="{{ form.quantity }}"
+              placeholder="0.002"
+              required
+            />
+          </div>
+
+          <div class="field full">
+            <label for="price">Price (required for LIMIT)</label>
+            <input
+              id="price"
+              name="price"
+              value="{{ form.price }}"
+              placeholder="50000"
+            />
+          </div>
+
+          <div class="field full">
+            <button type="submit">Submit Order</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card stack">
+        {% if success %}
+        <div class="alert success">{{ success }}</div>
+        {% endif %} {% if errors %} {% for error in errors %}
+        <div class="alert error">{{ error }}</div>
+        {% endfor %} {% endif %} {% if hint %}
+        <div class="alert hint">Hint: {{ hint }}</div>
+        {% endif %} {% if order_request and order_response %}
+        <div class="grid">
+          <div class="mini">
+            <h3>Order Request Summary</h3>
+            <div class="kv">
+              <div class="k">Symbol</div>
+              <div>{{ order_request.symbol }}</div>
+              <div class="k">Side</div>
+              <div>{{ order_request.side }}</div>
+              <div class="k">Type</div>
+              <div>{{ order_request.type }}</div>
+              <div class="k">Quantity</div>
+              <div>{{ order_request.quantity }}</div>
+              <div class="k">Price</div>
+              <div>
+                {{ order_request.price if order_request.price else 'N/A' }}
+              </div>
+            </div>
+          </div>
+
+          <div class="mini">
+            <h3>Order Response</h3>
+            <div class="kv">
+              <div class="k">orderId</div>
+              <div>
+                {{ order_response.orderId if order_response.orderId else 'N/A'
+                }}
+              </div>
+              <div class="k">status</div>
+              <div>
+                {{ order_response.status if order_response.status else 'N/A' }}
+              </div>
+              <div class="k">executedQty</div>
+              <div>
+                {{ order_response.executedQty if order_response.executedQty else
+                'N/A' }}
+              </div>
+              <div class="k">avgPrice</div>
+              <div>
+                {{ order_response.avgPrice if order_response.avgPrice else 'N/A'
+                }}
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %} {% if log_path %}
+        <div class="foot">Log File: {{ log_path }}</div>
+        {% endif %}
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,32 @@
+# Python cache/artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+.myenv/
+
+# Environment files (secrets)
+.env
+.env.*
+!.env.example
+
+# Tooling/cache
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Logs (keep folder with .gitkeep)
+logs/*
+!logs/.gitkeep
+
+# OS/editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
